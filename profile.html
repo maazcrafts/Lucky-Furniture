@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile – Lucky Furniture</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:#f6f2ec;
+    padding:20px;
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+.header i{
+    font-size:26px;
+    color:#8B7355;
+}
+
+.header h1{
+    font-size:22px;
+}
+
+/* PROFILE CARD */
+.profile-card{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom:25px;
+}
+
+.profile-card img{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #8B7355;
+    margin-bottom:10px;
+}
+
+.profile-card h2{
+    font-size:18px;
+}
+
+.profile-card p{
+    font-size:14px;
+    color:#666;
+}
+
+/* SECTIONS */
+.section{
+    background:white;
+    border-radius:18px;
+    padding:18px;
+    margin-bottom:18px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.section h3{
+    font-size:16px;
+    margin-bottom:10px;
+    color:#5D4E37;
+}
+
+.item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:10px 0;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.item i{
+    color:#8B7355;
+    width:20px;
+}
+
+/* LOGOUT */
+.logout{
+    text-align:center;
+    color:#e74c3c;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:15px;
+    padding:10px;
+    border-radius:10px;
+    transition:all 0.25s ease;
+}
+
+.logout:hover{
+    background:#fdecea;
+    color:#c0392b;
+    transform:scale(1.03);
+}
+
+/* BACK */
+.back{
+    display:inline-block;
+    margin-bottom:15px;
+    color:#8B7355;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.item input,
+.item textarea{
+    width:100%;
+    border:none;
+    outline:none;
+    font-size:14px;
+    background:#f6f2ec;
+    padding:8px 10px;
+    border-radius:8px;
+}
+
+.item textarea{
+    resize:none;
+    height:60px;
+}
+
+.save-btn{
+    margin-top:12px;
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#8B7355;
+    color:white;
+    font-size:14px;
+    cursor:pointer;
+    transition:0.25s;
+}
+
+.save-btn:hover{
+    opacity:0.9;
+}
+/* SAVE POPUP */
+.save-popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.4);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:2000;
+}
+
+.save-popup.show{
+    display:flex;
+}
+
+.save-popup{ display:none; }
+.save-popup.show{ display:flex; }
+
+
+.popup-box{
+    background:white;
+    padding:25px 30px;
+    border-radius:20px;
+    text-align:center;
+    width:260px;
+    animation:pop 0.3s ease;
+}
+
+.popup-box i{
+    font-size:42px;
+    color:#2ecc71;
+    margin-bottom:10px;
+}
+
+.popup-box h3{
+    margin-bottom:6px;
+    font-size:18px;
+}
+
+.popup-box p{
+    font-size:14px;
+    color:#555;
+}
+
+@keyframes pop{
+    from{ transform:scale(0.8); opacity:0; }
+    to{ transform:scale(1); opacity:1; }
+}
+
+/* PROFILE IMAGE UPLOAD */
+.profile-image-wrapper{
+    position:relative;
+    width:100px;
+    height:100px;
+    margin:0 auto 10px;
+}
+
+.profile-image-wrapper img{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    display:none;
+    border:3px solid #8B7355;
+}
+
+.default-icon{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:48px;
+    color:#bbb;
+    background:#eee;
+    border-radius:50%;
+}
+
+.camera-btn{
+    position:absolute;
+    bottom:0;
+    right:0;
+    width:32px;
+    height:32px;
+    background:#8B7355;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    border:2px solid white;
+}
+
+.camera-btn i{
+    color:white;
+    font-size:14px;
+}
+
+#addressView p{
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+#editAddressBtn{
+    color:#8B7355;
+    font-weight:500;
+}
+
+#addressEdit textarea{
+    width:100%;
+    min-height:120px;   /* 👈 main fix */
+    padding:12px;
+    font-size:14px;
+    border-radius:10px;
+    border:none;
+    background:#f6f2ec;
+    resize:vertical;    /* user chahe to aur bada kar sake */
+}
+
+.save-popup{
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #4CAF50;
+    color: #fff;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 9999;
+}
+
+.save-popup.show{
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="back">← Back to Home</a>
+
+<div class="header">
+    <i class="fa-solid fa-user"></i>
+    <h1>My Profile</h1>
+</div>
+
+<!-- USER INFO -->
+<div class="profile-image-wrapper">
+    <img id="profileImg" src="" alt="Profile">
+    <i class="fa-solid fa-user default-icon" id="defaultIcon"></i>
+
+    <div class="camera-btn" id="cameraBtn">
+        <i class="fa-solid fa-camera"></i>
+    </div>
+
+    <input 
+        type="file" 
+        id="imageInput" 
+        accept="image/*" 
+        capture="environment"
+        hidden
+    >
+</div>
+
+
+<!-- MY ACCOUNT -->
+<div class="section">
+    <h3>My Account</h3>
+    <div class="item"><i class="fa-solid fa-pen"></i> Edit Profile</div>
+    <div class="item"><i class="fa-solid fa-location-dot"></i> Saved Address</div>
+</div>
+
+<!-- CONTACT & ADDRESS -->
+<div class="section">
+    <h3>Delivery Address</h3>
+
+    <!-- VIEW MODE -->
+    <div id="addressView">
+        <p id="savedAddress" style="color:#555;">
+            No address added yet
+        </p>
+
+        <div class="item" id="editAddressBtn">
+            <i class="fa-solid fa-pen"></i>
+            Edit Address
+        </div>
+        <div id="savePopup" class="save-popup">
+    ✅ Address saved successfully
+</div>
+
+    </div>
+
+    <!-- EDIT MODE -->
+    <div id="addressEdit" style="display:none;">
+<textarea 
+    id="addressInput" 
+    placeholder="House No, Street, Area, City, Pincode">
+</textarea>
+
+        <button class="save-btn" id="saveAddressBtn">Done</button>
+    </div>
+</div>
+
+
+
+<!-- MY ACTIVITY -->
+<div class="section">
+    <h3>My Activity</h3>
+    <div class="item"><i class="fa-solid fa-cart-shopping"></i> My Cart</div>
+    <div class="item"><i class="fa-solid fa-box"></i> My Orders (Coming Soon)</div>
+</div>
+
+<!-- SUPPORT & ABOUT -->
+<div class="section">
+    <h3>Support</h3>
+    <div class="item">
+        <i class="fa-solid fa-headset"></i> Help & Support
+    </div>
+</div>
+
+
+<!-- LOGOUT -->
+<div class="logout" onclick="logout()">Logout</div>
+
+<div class="save-popup" id="savePopup">
+    <div class="popup-box">
+        <i class="fa-solid fa-circle-check"></i>
+        <h3>Saved Successfully</h3>
+        <p>Your contact details have been updated.</p>
+    </div>
+</div>
+
+<script>
+function logout(){
+    alert("Logged out successfully");
+    window.location.href = "auth.html";
+}
+// Load saved profile
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const saveBtn = document.getElementById("saveBtn");
+    const phoneInput = document.getElementById("phone");
+    const addressInput = document.getElementById("address");
+    const popup = document.getElementById("savePopup");
+
+    saveBtn.addEventListener("click", () => {
+
+        const phone = phoneInput.value.trim();
+        const address = addressInput.value.trim();
+
+        if (phone === "" || address === "") {
+            return;
+        }
+
+        // show popup
+        popup.classList.add("show");
+
+        // hide popup + clear fields
+        setTimeout(() => {
+            popup.classList.remove("show");
+            phoneInput.value = "";
+            addressInput.value = "";
+        }, 2000);
+
+    });
+
+});
+
+
+const cameraBtn = document.getElementById("cameraBtn");
+const imageInput = document.getElementById("imageInput");
+const profileImg = document.getElementById("profileImg");
+const defaultIcon = document.getElementById("defaultIcon");
+
+// Open camera / gallery
+cameraBtn.addEventListener("click", () => {
+    imageInput.click();
+});
+
+// Handle image selection
+imageInput.addEventListener("change", () => {
+    const file = imageInput.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+        profileImg.src = reader.result;
+        profileImg.style.display = "block";
+        defaultIcon.style.display = "none";
+    };
+    reader.readAsDataURL(file);
+});
+
+
+const editBtn = document.getElementById("editAddressBtn");
+const addressView = document.getElementById("addressView");
+const addressEdit = document.getElementById("addressEdit");
+const addressInput = document.getElementById("addressInput");
+const savedAddress = document.getElementById("savedAddress");
+const saveAddressBtn = document.getElementById("saveAddressBtn");
+
+// Load address if exists
+const storedAddress = localStorage.getItem("deliveryAddress");
+if(storedAddress){
+    savedAddress.innerText = storedAddress;
+}
+
+// Edit click
+editBtn.addEventListener("click", () => {
+    addressInput.value = savedAddress.innerText === "No address added yet"
+        ? ""
+        : savedAddress.innerText;
+
+    addressView.style.display = "none";
+    addressEdit.style.display = "block";
+});
+
+// Save / Done
+saveAddressBtn.addEventListener("click", () => {
+    const newAddress = addressInput.value.trim();
+    if(newAddress === "") return;
+
+    localStorage.setItem("deliveryAddress", newAddress);
+    savedAddress.innerText = newAddress;
+
+    addressEdit.style.display = "none";
+    addressView.style.display = "block";
+});
+
+
+</script>
+
+
+
+
+</body>
+</html>

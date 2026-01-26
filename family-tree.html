@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Furniture – Family Tree</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:#f6f2ec;
+    padding:20px;
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:30px;
+}
+
+.header i{
+    font-size:26px;
+    color:#8B7355;
+}
+
+.header h1{
+    font-size:22px;
+}
+
+/* TREE */
+.tree{
+    background:white;
+    padding:30px 20px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.node{
+    display:inline-block;
+    padding:12px 18px;
+    border-radius:25px;
+    background:#8B7355;          /* SAME BG */
+    color:white;                 /* SAME TEXT */
+    font-size:14px;
+    cursor:pointer;
+    margin-top:6px;
+    border:none;
+}
+
+.member{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+
+.node.main{
+    background:#8B7355;
+    color:white;
+    font-weight:600;
+}
+
+.children{
+    margin-top:25px;
+}
+
+/* BIO */
+.bio{
+    margin-top:30px;
+    background:white;
+    padding:20px;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    display:none;
+}
+
+.bio h2{
+    margin-bottom:10px;
+}
+
+.bio p{
+    margin:6px 0;
+    font-size:14px;
+}
+
+.bio strong{
+    color:#5D4E37;
+}
+
+/* BACK */
+.back{
+    display:inline-block;
+    margin-bottom:15px;
+    color:#8B7355;
+    text-decoration:none;
+    font-size:14px;
+}
+.member{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.member img{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #8B7355;
+    margin-bottom:6px;
+    background:#ddd;
+}
+
+/* Tree lines */
+.vertical-line{
+    width:2px;
+    height:30px;
+    background:#8B7355;
+    margin:10px auto;
+}
+
+.children{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    position:relative;
+    margin-top:10px;
+}
+
+.children::before{
+    content:"";
+    position:absolute;
+    top:-15px;
+    left:50%;
+    width:70%;
+    height:2px;
+    background:#8B7355;
+    transform:translateX(-50%);
+}
+.hint{
+    text-align:center;
+    font-size:13px;
+    color:#777;
+    margin-bottom:18px;
+}
+.hint i{
+    margin-right:6px;
+    color:#8B7355;
+}
+
+.member{
+    cursor:pointer;
+    transition:transform 0.2s ease;
+}
+
+.member:hover{
+    transform:translateY(-4px);
+}
+
+
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="back">
+    ← Back to Home
+</a>
+
+<div class="header">
+    <i class="fa-solid fa-couch"></i>
+    <h1>Lucky Furniture – Family Tree</h1>
+</div>
+<p class="hint">
+    <i class="fa-solid fa-hand-pointer"></i>
+    Tap on a member to view profile details
+</p>
+
+
+<div class="tree">
+
+    <!-- Grandfather -->
+    <div class="member">
+        <img src="dada.jpeg" alt="Grandfather">
+        <div class="node main" onclick="show('grandfather')">Nabi Ahmed Khan</div>
+    </div>
+
+    <!-- LINE -->
+    <div class="vertical-line"></div>
+
+    <!-- Children -->
+    <div class="children">
+
+        <div class="member">
+            <img src="images/siddique.jpg" alt="Siddique Khan">
+            <div class="node" onclick="show('siddique')">Siddique Khan</div>
+        </div>
+
+        <div class="member">
+            <img src="abbu.jpeg" alt="Sabir Khan">
+            <div class="node" onclick="show('sabir')">Sabir Khan</div>
+        </div>
+
+        <div class="member">
+            <img src="sajid.jpeg" alt="Sajid Khan">
+            <div class="node" onclick="show('sajid')">Sajid Khan</div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="bio" id="bioBox">
+    <h2 id="name"></h2>
+    <p><strong>Age:</strong> <span id="age"></span></p>
+    <p><strong>Working Since:</strong> <span id="since"></span></p>
+    <p><strong>Experience:</strong> <span id="exp"></span></p>
+    <hr>
+    <p><strong>Contact:</strong> +91 XXXXXXXXXX</p>
+    <p><strong>Email:</strong> Luckyfurniture@gmail.com</p>
+</div>
+
+<script>
+const people = {
+    grandfather:{
+        name:"Nabi Ahmed Khan",
+        age:"—",
+        since:"Founder",
+        exp:"Started Lucky Furniture",
+        contact:"+91 9XXXXXXXXX",
+        email:"founder@luckyfurniture.com"
+    },
+    siddique:{
+        name:"Siddique Khan",
+        age:"48 yrs",
+        since:"2003",
+        exp:"Management & Operations",
+        contact:"+91 ",
+        email:"siddique@luckyfurniture.com"
+    },
+    sabir:{
+        name:"Sabir Khan",
+        age:"46 yrs",
+        since:"1992",
+        exp:"Senior Experience",
+        contact:"+91 8XXXXXXXXX",
+        email:"sabir@luckyfurniture.com"
+    },
+    sajid:{
+        name:"Sajid Khan",
+        age:"37 yrs",
+        since:"2014",
+        exp:"Support & Sales",
+        contact:"+91 6XXXXXXXXX",
+        email:"sajid@luckyfurniture.com"
+    }
+};
+
+
+function show(key){
+    const p = people[key];
+    document.getElementById("name").innerText = p.name;
+    document.getElementById("age").innerText = p.age;
+    document.getElementById("since").innerText = p.since;
+    document.getElementById("exp").innerText = p.exp;
+    document.getElementById("bioBox").style.display = "block";
+}
+</script>
+
+</body>
+</html>

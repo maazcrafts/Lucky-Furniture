@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Furniture Store - Sign Up</title>
+</head>
+    
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #E8DCC4 0%, #D4C5B0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .auth-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+            min-height: 550px;
+        }
+
+        /* Left Side - Image/Branding */
+        .auth-left {
+            flex: 1;
+            background: linear-gradient(135deg, #8B7355 0%, #5D4E37 100%);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .auth-left i {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .auth-left h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .auth-left p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Right Side - Form */
+        .auth-right {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-header h2 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .auth-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .auth-header p a {
+            color: #8B7355;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-header p a:hover {
+            text-decoration: underline;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #8B7355;
+            box-shadow: 0 0 0 3px rgba(139, 115, 85, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #bbb;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            font-size: 13px;
+            color: #666;
+            margin: 0;
+        }
+
+        .checkbox-group a {
+            color: #8B7355;
+            text-decoration: none;
+        }
+
+        .checkbox-group a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #8B7355 0%, #5D4E37 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(139, 115, 85, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        .divider::before {
+            margin-right: 15px;
+        }
+
+        .divider::after {
+            margin-left: 15px;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-social {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-social:hover {
+            border-color: #8B7355;
+            background: #f9f6f2;
+        }
+
+        .btn-social i {
+            font-size: 18px;
+        }
+
+        .btn-google {
+            color: #333;
+        }
+
+        .btn-apple {
+            color: #000;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .auth-switch{
+    text-align:center;
+    margin-top:15px;
+    font-size:14px;
+    color:#555;
+}
+
+.auth-switch a{
+    color:#8B7355;
+    font-weight:600;
+    text-decoration:none;
+}
+
+.auth-switch a:hover{
+    text-decoration:underline;
+}
+
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .auth-container {
+                flex-direction: column;
+            }
+
+            .auth-left {
+                padding: 30px;
+                min-height: 200px;
+            }
+
+            .auth-left i {
+                font-size: 60px;
+            }
+
+            .auth-left h1 {
+                font-size: 24px;
+            }
+
+            .auth-right {
+                padding: 30px 20px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .social-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Loading State */
+        .btn-primary.loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .btn-primary.loading::after {
+            content: '';
+            width: 16px;
+            height: 16px;
+            border: 2px solid white;
+            border-top-color: transparent;
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 10px;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Terms Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            overflow: auto;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 20px;
+            padding: 0;
+            border-radius: 15px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 85vh;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #8B7355 0%, #5D4E37 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            opacity: 0.7;
+        }
+
+        .modal-body {
+            padding: 30px;
+            overflow-y: auto;
+            max-height: calc(85vh - 80px);
+        }
+
+        .modal-body h3 {
+            color: #8B7355;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .modal-body p {
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .modal-body ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .modal-body li {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+
+        .modal-body strong {
+            color: #5D4E37;
+        }
+        /* Extra Mobile Polish - NO EXISTING CODE CHANGED */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .auth-left {
+        padding: 20px;
+    }
+
+    .auth-left h1 {
+        font-size: 20px;
+    }
+
+    .auth-left p {
+        font-size: 13px;
+    }
+
+    .auth-left i {
+        font-size: 50px;
+        margin-bottom: 10px;
+    }
+
+    .auth-right {
+        padding: 25px 15px;
+    }
+
+    .auth-header h2 {
+        font-size: 22px;
+    }
+
+    .auth-header p {
+        font-size: 13px;
+    }
+
+    .form-group input {
+        padding: 11px 12px 11px 42px;
+        font-size: 13px;
+    }
+
+    .btn-primary {
+        font-size: 15px;
+        padding: 13px;
+    }
+
+    .modal-content {
+        width: 95%;
+    }
+
+    .modal-body {
+        padding: 20px;
+    }
+}
+
+    
+    </style>
+</head>
+<body>
+    
+    <div class="auth-container">
+        <!-- Left Side -->
+        <div class="auth-left">
+            <i class="fa-solid fa-couch"></i>
+            <h1>Lucky Furniture</h1>
+            <p>Transform Your Phase with Lucky Furniture</p>
+        </div>
+
+        <!-- Right Side -->
+        <div class="auth-right">
+            <div class="auth-header">
+                <h2 id="formTitle">Create Account</h2>
+                <p id="toggleText">
+                    Already have an account? 
+                    <a href="login.html" >Log in</a>
+                </p>
+            </div>
+
+            <div class="success-message" id="successMessage"></div>
+
+            <form id="authForm">
+                <!-- Name Fields (only for signup) -->
+                <div class="form-row" id="nameFields">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="firstName" placeholder="John">
+                        </div>
+                        <span class="error-message" id="firstNameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="lastName" placeholder="Doe">
+                        </div>
+                        <span class="error-message" id="lastNameError"></span>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="email" placeholder="john@example.com" required>
+                    </div>
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+
+                <!-- Terms & Conditions (only for signup) -->
+                <div class="checkbox-group" id="termsSection">
+                    <input type="checkbox" id="terms">
+                    <label for="terms">
+                        I agree to the <a href="#" id="termsLink">Terms & Conditions</a>
+                    </label>
+                </div>
+                <span class="error-message" id="termsError"></span>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-primary" id="submitBtn">
+                    Create Account
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="divider">Or continue with</div>
+
+            <!-- Social Login -->
+            <div class="social-buttons">
+                <button class="btn-social btn-google" id="googleBtn">
+                    <i class="fa-brands fa-google"></i>
+                    Google
+                </button>
+                <button class="btn-social btn-apple" id="appleBtn">
+                    <i class="fa-brands fa-apple"></i>
+                    Apple
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms & Conditions Modal -->
+    <div class="modal" id="termsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Terms & Conditions</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Last Updated:</strong> December 31, 2025</p>
+                
+                <p>Welcome to Lucky Furniture. By accessing or using our website and services, you agree to be bound by these Terms and Conditions. Please read them carefully before proceeding.</p>
+
+                <h3>1. Acceptance of Terms</h3>
+                <p>By creating an account, placing an order, or using any of our services, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions, as well as our Privacy Policy.</p>
+
+                <h3>2. Account Registration</h3>
+                <p>To access certain features of our website, you must create an account by providing:</p>
+                <ul>
+                    <li>Accurate and complete personal information</li>
+                    <li>A valid email address</li>
+                    <li>A secure password that you will keep confidential</li>
+                </ul>
+                <p>You are responsible for maintaining the security of your account credentials and for all activities that occur under your account.</p>
+
+                <h3>3. Product Information</h3>
+                <p>We strive to provide accurate descriptions, images, and pricing for all furniture items. However:</p>
+                <ul>
+                    <li>Colors may vary slightly due to screen settings</li>
+                    <li>Dimensions are approximate and may have minor variations</li>
+                    <li>We reserve the right to correct any errors in product information or pricing</li>
+                </ul>
+
+                <h3>4. Orders and Payment</h3>
+                <p>When you place an order with Lucky Furniture:</p>
+                <ul>
+                    <li>You agree to provide current, complete, and accurate purchase information</li>
+                    <li>Payment must be received before order processing begins</li>
+                    <li>We accept major credit cards, debit cards, and other payment methods as displayed</li>
+                    <li>All prices are in INR (Indian Rupees) and inclusive of applicable taxes</li>
+                </ul>
+
+                <h3>5. Delivery and Shipping</h3>
+                <p>Our delivery terms include:</p>
+                <ul>
+                    <li>Delivery timelines are estimates and may vary based on location and product availability</li>
+                    <li>Assembly services may be available for an additional fee</li>
+                    <li>You must inspect items upon delivery and report any damage within 48 hours</li>
+                    <li>Delivery charges will be calculated based on your location and order value</li>
+                </ul>
+
+                <h3>6. Returns and Refunds</h3>
+                <p>Lucky Furniture offers a fair return policy:</p>
+                <ul>
+                    <li>Products can be returned within 7 days of delivery if unused and in original packaging</li>
+                    <li>Custom-made or personalized items are non-returnable</li>
+                    <li>Return shipping costs may apply unless the product is defective</li>
+                    <li>Refunds will be processed within 7-10 business days after receiving the returned item</li>
+                </ul>
+
+                <h3>7. Warranty</h3>
+                <p>All furniture items come with a manufacturer's warranty covering:</p>
+                <ul>
+                    <li>Manufacturing defects in materials and workmanship</li>
+                    <li>Warranty period varies by product (typically 6 months to 2 years)</li>
+                    <li>Warranty does not cover normal wear and tear, misuse, or accidental damage</li>
+                </ul>
+
+                <h3>8. Intellectual Property</h3>
+                <p>All content on this website, including images, text, logos, and designs, is the property of Lucky Furniture and protected by copyright laws. You may not reproduce, distribute, or use any content without our written permission.</p>
+
+                <h3>9. User Conduct</h3>
+                <p>You agree not to:</p>
+                <ul>
+                    <li>Use the website for any unlawful purpose</li>
+                    <li>Attempt to gain unauthorized access to our systems</li>
+                    <li>Upload malicious code or viruses</li>
+                    <li>Harass, abuse, or harm other users</li>
+                    <li>Impersonate any person or entity</li>
+                </ul>
+
+                <h3>10. Limitation of Liability</h3>
+                <p>Lucky Furniture shall not be liable for:</p>
+                <ul>
+                    <li>Indirect, incidental, or consequential damages</li>
+                    <li>Loss of profits, revenue, or data</li>
+                    <li>Delays or failures due to circumstances beyond our control</li>
+                </ul>
+
+                <h3>11. Privacy and Data Protection</h3>
+                <p>We are committed to protecting your personal information. Please refer to our Privacy Policy for detailed information about how we collect, use, and safeguard your data.</p>
+
+                <h3>12. Modifications to Terms</h3>
+                <p>Lucky Furniture reserves the right to modify these Terms and Conditions at any time. Changes will be effective immediately upon posting. Your continued use of the website constitutes acceptance of the modified terms.</p>
+
+                <h3>13. Governing Law</h3>
+                <p>These Terms and Conditions shall be governed by and construed in accordance with the laws of India. Any disputes arising from these terms shall be subject to the exclusive jurisdiction of courts in Mumbai, India.</p>
+
+                <h3>14. Contact Information</h3>
+                <p>If you have any questions about these Terms and Conditions, please contact us:</p>
+                <ul>
+                    <li><strong>Email:</strong> support@luckyfurniture.com</li>
+                    <li><strong>Phone:</strong> +91 98765 43210</li>
+                    <li><strong>Address:</strong> Lucky Furniture Store, Mumbai, India</li>
+                </ul>
+
+                <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd;">
+                    <strong>By clicking "I Agree" or by using our services, you acknowledge that you have read and understood these Terms and Conditions and agree to be bound by them.</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+/* =========================
+   SIMPLE SIGNUP JS
+   ========================= */
+
+// USERS ARRAY
+let users = [];
+
+// LOAD USERS FROM localStorage
+function loadUsers() {
+    const data = localStorage.getItem("furniture_users");
+    if (data) {
+        users = JSON.parse(data);
+    }
+}
+loadUsers();
+
+// SAVE USERS
+function saveUsers() {
+    localStorage.setItem("furniture_users", JSON.stringify(users));
+}
+
+// ELEMENTS
+const form = document.getElementById("authForm");
+const successMessage = document.getElementById("successMessage");
+
+const firstNameError = document.getElementById("firstNameError");
+const lastNameError  = document.getElementById("lastNameError");
+const emailError     = document.getElementById("emailError");
+const passwordError  = document.getElementById("passwordError");
+const termsError     = document.getElementById("termsError");
+
+// CLEAR ERRORS
+function clearErrors() {
+    firstNameError.classList.remove("show");
+    lastNameError.classList.remove("show");
+    emailError.classList.remove("show");
+    passwordError.classList.remove("show");
+    termsError.classList.remove("show");
+}
+
+// SHOW ERROR
+function showError(el, msg) {
+    el.innerText = msg;
+    el.classList.add("show");
+}
+
+// SHOW SUCCESS
+function showSuccess(msg) {
+    successMessage.innerText = msg;
+    successMessage.classList.add("show");
+}
+
+// EMAIL VALIDATION
+function validateEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+// FORM SUBMIT
+form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    clearErrors();
+
+    const firstName = document.getElementById("firstName").value.trim();
+    const lastName  = document.getElementById("lastName").value.trim();
+    const email     = document.getElementById("email").value.trim();
+    const password  = document.getElementById("password").value;
+    const terms     = document.getElementById("terms").checked;
+
+    let valid = true;
+
+    if (!firstName) {
+        showError(firstNameError, "First name required");
+        valid = false;
+    }
+
+    if (!lastName) {
+        showError(lastNameError, "Last name required");
+        valid = false;
+    }
+
+    if (!validateEmail(email)) {
+        showError(emailError, "Enter valid email");
+        valid = false;
+    }
+
+    if (password.length < 6) {
+        showError(passwordError, "Minimum 6 characters");
+        valid = false;
+    }
+
+    if (!terms) {
+        showError(termsError, "Accept terms & conditions");
+        valid = false;
+    }
+
+    if (!valid) return;
+
+    // CHECK IF USER EXISTS
+    const exists = users.find(u => u.email === email);
+    if (exists) {
+        showError(emailError, "Email already registered");
+        return;
+    }
+
+    // SAVE USER
+    users.push({
+        firstName,
+        lastName,
+        email,
+        password
+    });
+
+    saveUsers();
+
+    showSuccess("Account created successfully! Redirecting to login...");
+
+    form.reset();
+
+    // REDIRECT TO LOGIN PAGE
+    setTimeout(() => {
+        window.location.href = "login.html";
+    }, 1500);
+});
+
+// SOCIAL BUTTONS (TEMP)
+document.getElementById("googleBtn").onclick = () => {
+    alert("Google Sign-In will work after backend 🙂");
+};
+
+document.getElementById("appleBtn").onclick = () => {
+    alert("Apple Sign-In will work after backend 🙂");
+};
+
+// TERMS MODAL
+const termsModal = document.getElementById("termsModal");
+const termsLink  = document.getElementById("termsLink");
+const closeModal = document.getElementById("closeModal");
+
+termsLink.onclick = e => {
+    e.preventDefault();
+    termsModal.classList.add("show");
+};
+
+closeModal.onclick = () => {
+    termsModal.classList.remove("show");
+};
+
+termsModal.onclick = e => {
+    if (e.target === termsModal) {
+        termsModal.classList.remove("show");
+    }
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Furniture</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:#f6f2ec;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+/* ---------- HEADER ---------- */
+.header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 18px;
+    background:#8B7355;
+    color:white;
+}
+
+.header{
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+
+.header .left{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.header i{
+    font-size:22px;
+}
+
+.header h1{
+    font-size:18px;
+    font-weight:600;
+}
+
+/* ---------- CONTENT ---------- */
+.content{
+    flex:1;
+    padding:20px;
+}
+
+.hero{
+    background:white;
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.hero h2{
+    color:#5D4E37;
+    margin-bottom:10px;
+}
+
+.hero p{
+    color:#555;
+    line-height:1.6;
+}
+
+/* ---------- FEATURES ---------- */
+.features{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.feature{
+    background:white;
+    border-radius:14px;
+    padding:15px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.feature i{
+    font-size:22px;
+    color:#8B7355;
+    margin-bottom:8px;
+}
+
+.feature p{
+    font-size:13px;
+    color:#444;
+}
+
+/* ---------- BOTTOM NAV ---------- */
+.bottom-nav{
+    display:flex;
+    justify-content:space-around;
+    padding:12px 0;
+    background:white;
+    border-top:1px solid #ddd;
+}
+
+.bottom-nav i{
+    font-size:20px;
+    color:#777;
+}
+
+.bottom-nav i.active{
+    color:#8B7355;
+}
+
+/* ---------- MOBILE ---------- */
+@media(max-width:480px){
+    .features{
+        grid-template-columns:1fr 1fr;
+    }
+}
+.tagline{
+    font-size:12px;
+    opacity:0.9;
+    margin-top:2px;
+}
+
+/* TREE GRAPH */
+.tree{
+    text-align:center;
+    padding:20px;
+}
+
+.node{
+    display:inline-block;
+    padding:10px 14px;
+    border-radius:20px;
+    background:#f3eee8;
+    border:2px solid #8B7355;
+    font-size:13px;
+    cursor:pointer;
+    margin:10px;
+}
+
+.node.main{
+    background:#8B7355;
+    color:white;
+    font-weight:600;
+}
+
+.branches{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+/* BIO */
+#bioContent p{
+    margin:8px 0;
+    font-size:14px;
+    color:#333;
+}
+
+#bioContent strong{
+    color:#5D4E37;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="left">
+        <i class="fa-solid fa-couch"></i>
+        <h1>Lucky Furniture / लकी फर्नीचर</h1>
+        <p class="tagline">Transform Your Phase with Lucky Furniture</p>
+
+    </div>
+    <i class="fa-solid fa-user"></i>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+    <div class="hero">
+        <h2>Welcome / स्वागत है</h2>
+        <p>
+            Discover premium quality furniture crafted for comfort and style.  
+            यहाँ आपको घर और ऑफिस के लिए बेहतरीन फर्नीचर मिलेगा।
+        </p>
+    </div>
+
+    <div class="features">
+        <div class="feature">
+            <i class="fa-solid fa-chair"></i>
+            <p>Sofas & Chairs</p>
+        </div>
+        <div class="feature">
+            <i class="fa-solid fa-bed"></i>
+            <p>Beds & Mattresses</p>
+        </div>
+        <div class="feature">
+            <i class="fa-solid fa-table"></i>
+            <p>Tables</p>
+        </div>
+        <div class="feature">
+            <i class="fa-solid fa-box"></i>
+            <p>Storage</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+    <div class="nav-item active">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+    </div>
+
+   
+    <!-- CENTER CHART / ACTION -->
+    <div class="nav-center" id="openTree">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>Chart</span>
+    </div>
+
+    <div class="nav-item">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span>Cart</span>
+    </div>
+
+    <div class="nav-item" id="profileBtn">
+    <i class="fa-solid fa-user"></i>
+    <span>Profile</span>
+</div>
+
+
+   
+
+
+<script>
+    document.getElementById("openTree").onclick = () => {
+    window.location.href = "family-tree.html";
+};
+document.getElementById("openTree").onclick = () => {
+    window.location.href = "family-tree.html";
+};
+
+document.getElementById("profileBtn").addEventListener("click", () => {
+    window.location.href = "profile.html";
+});
+
+
+
+</script>
+</body>
+</html>
